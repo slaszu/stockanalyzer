@@ -12,10 +12,10 @@ services:
     env_file:
       - ./config_credentials/docker.env
     networks:
-      - stockanalyzer-network
+      - gpw-network
     volumes:
       - ./.docker-volumes/mongodb:/data/db
 
 networks:
-  stockanalyzer-network:
+  gpw-network:
     external: true

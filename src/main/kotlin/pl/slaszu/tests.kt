@@ -1,15 +1,11 @@
 package pl.slaszu.local_test
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import io.sentry.Sentry
 import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.toJavaLocalDateTime
 import org.springframework.boot.ApplicationRunner
-import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.context.annotation.Profile
-import pl.slaszu.blog.application.BlogPostForAlert
-import pl.slaszu.blog.domain.BlogClient
 import pl.slaszu.recommendation.application.RecommendationForAlert
 import pl.slaszu.shared_kernel.domain.alert.AlertModel
 import pl.slaszu.shared_kernel.domain.alert.CloseAlertModel
@@ -25,9 +21,7 @@ import kotlin.random.Random
 class LocalTest(
     private val createAlert: CreateAlerts,
     private val closeAlerts: CloseAlerts,
-    private val blogPostForAlert: BlogPostForAlert,
     private val recommendationForAlert: RecommendationForAlert,
-    val blogClient: BlogClient
 ) {
     private val logger = KotlinLogging.logger { }
 
@@ -36,25 +30,8 @@ class LocalTest(
         try {
             throw Exception("This is a test ${Math.random()}")
         } catch (e: Exception) {
-            Sentry.captureException(e)
             logger.debug { "Sentry exception should by logged: ${e.message}" }
         }
-    }
-
-    //@Bean
-    fun createBlogPost(): ApplicationRunner = ApplicationRunner {
-        var alert = AlertModel(
-            "KGH", "KGHM", 130.30f,
-            date = LocalDateTime(2024, 4, 9, 12, 0, 0, 0).toJavaLocalDateTime()
-        )
-
-        alert = alert.copy(
-            predictions = recommendationForAlert.getPredictionsMap(alert)
-        )
-
-        val url = blogPostForAlert.createNewPost(alert)
-
-        logger.debug { url }
     }
 
     //@Bean
@@ -63,7 +40,7 @@ class LocalTest(
     //@Bean
     fun closeAlert(): ApplicationRunner = ApplicationRunner { closeAlerts.runForDaysAfter(7) }
 
-    @Bean
+    //@Bean
     fun kandy(chartForAlert: ChartForAlert): ApplicationRunner = ApplicationRunner {
 
         var alert = AlertModel(
@@ -83,9 +60,11 @@ class LocalTest(
         //val pngByteArray = chartForAlert.getChartPngForCloseAlert(closeAlert)
 
 
-
         val pngByteArray = chartForAlert.getChartPngForCloseAlert(
-            closeAlertList = listOf(closeAlert, closeAlert.copy(daysAfter = 14, price = 145f, date = closeAlert.date.plusDays(7)))
+            closeAlertList = listOf(
+                closeAlert,
+                closeAlert.copy(daysAfter = 14, price = 145f, date = closeAlert.date.plusDays(7))
+            )
         )
 
         val path = pngByteArray!!.toFile(

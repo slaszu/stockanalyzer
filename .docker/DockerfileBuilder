@@ -1,0 +1,38 @@
+# ==========================================
+# ETAP 1: Budowanie natywnego pliku binarnego
+# ==========================================
+FROM container-registry.oracle.com/graalvm/native-image:25 AS builder
+
+WORKDIR /build
+
+# Kopiujemy pliki konfiguracyjne Gradle, aby wykorzystać cache warstw Dockera
+COPY gradlew .
+COPY gradle gradle
+COPY build.gradle.kts settings.gradle.kts ./
+
+
+# Kopiujemy resztę kodu źródłowego
+COPY src src
+
+# Pobieramy zależności (zabezpieczenie przed brakami w cache)
+RUN ./gradlew dependencies --no-daemon
+
+# Uruchamiamy kompilację natywną
+# Opcjonalnie dodano ograniczenie pamięci JVM dla kompilatora, żeby uniknąć OutOfMemory
+RUN ./gradlew nativeCompile -Dorg.gradle.jvmargs="-Xmx8g" --no-daemon
+
+
+# ==========================================
+# ETAP 2: Obraz wynikowy / kontener eksportujący
+# ==========================================
+FROM ubuntu:24.04
+
+WORKDIR /app
+
+# Kopiujemy gotowy plik binarny z etapu pierwszego
+# (UWAGA: Zmień nazwę 'twoja-aplikacja' na dokładną nazwę pliku generowanego przez Twoje Gradle)
+COPY --from=builder /build/build/native/nativeCompile/stockanalyzer /app/app
+
+EXPOSE 8080
+
+ENTRYPOINT ["/app/app"]

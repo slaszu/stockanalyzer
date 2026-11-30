@@ -3,7 +3,6 @@ package pl.slaszu.stockanalyzer.application
 import io.github.oshai.kotlinlogging.KLogger
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.springframework.stereotype.Service
-import pl.slaszu.blog.application.BlogPostForAlert
 import pl.slaszu.recommendation.application.RecommendationForAlert
 import pl.slaszu.shared_kernel.domain.alert.AlertModel
 import pl.slaszu.shared_kernel.domain.alert.AlertRepository
@@ -27,7 +26,6 @@ class CreateAlerts(
     private val chartProvider: ChartProvider,
     private val publisher: Publisher,
     private val recommendationForAlert: RecommendationForAlert,
-    private val blogPostForAlert: BlogPostForAlert,
     private val logger: KLogger = KotlinLogging.logger { }
 ) {
     fun run() {
@@ -72,14 +70,8 @@ class CreateAlerts(
                 )
 
                 if (alertModel.shouldBePublish()) {
-
-                    alertModel = alertModel.copy(
-                        blogLink = this.blogPostForAlert.createNewPost(alertModel)
-                    )
-
                     val publishedId = this.publishAlertAndGetId(alertModel, stockPriceList)
                     alertModel = alertModel.copy(tweetId = publishedId)
-
                 }
 
                 alertService.persistAlert(alertModel)
@@ -97,10 +89,6 @@ class CreateAlerts(
         }.getPng()
 
         var predictionText = alert.getPredicationText()
-        // turn off link for blogger
-//        if (!alert.blogLink.isNullOrBlank()) {
-//            predictionText += "➡\uFE0F${alert.blogLink}\n"
-//        }
 
         // tweet alert
         return this.publisher.publish(

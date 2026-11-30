@@ -4,7 +4,7 @@ echo "Use --build option to rebuild containers"
 options=('--build')
 optionsArgs=()
 
-dockerComposeTypes=('mongo' 'app')
+dockerComposeTypes=('mongo' 'app' 'builder')
 dockerComposeTypesArgs=()
 
 #prepare composer types

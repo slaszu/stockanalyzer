@@ -1,0 +1,20 @@
+version: '3.1'
+services:
+  stockanalyzer:
+    platform: linux/amd64
+    image: ubuntu:24.04
+    container_name: stockanalyzer
+    environment:
+      - TZ=Europe/Warsaw
+    working_dir: /app-build
+    env_file:
+      - ./config_credentials/docker.env
+    volumes:
+      - ./stockanalyzer-github-release:/app-build/stockanalyzer
+    networks:
+      - gpw-network
+    entrypoint: /app-build/stockanalyzer
+
+networks:
+  gpw-network:
+    external: true

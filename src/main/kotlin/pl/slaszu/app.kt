@@ -1,6 +1,5 @@
 package pl.slaszu
 
-//import io.sentry.Sentry
 import org.springframework.beans.factory.annotation.Value
 import org.springframework.boot.ApplicationRunner
 import org.springframework.boot.autoconfigure.SpringBootApplication
@@ -13,7 +12,6 @@ import org.springframework.context.annotation.Profile
 import org.springframework.data.mongodb.repository.config.EnableMongoRepositories
 import org.springframework.scheduling.annotation.EnableAsync
 import org.springframework.scheduling.annotation.EnableScheduling
-import pl.slaszu.blog.infrastructure.BloggerConfig
 import pl.slaszu.recommendation.infrastructure.QdrantConfig
 import pl.slaszu.shared_kernel.domain.alert.AlertRepository
 import pl.slaszu.shared_kernel.infrastructure.stock.StockApiParams
@@ -22,10 +20,11 @@ import pl.slaszu.stockanalyzer.infrastructure.publisher.TwitterConfig
 @SpringBootApplication
 @EnableMongoRepositories
 @EnableConfigurationProperties(
-    StockApiParams::class, TwitterConfig::class, QdrantConfig::class, BloggerConfig::class
+    StockApiParams::class, TwitterConfig::class, QdrantConfig::class
 )
 @EnableScheduling
 @EnableAsync
+
 class App
 
 fun main(args: Array<String>) {
@@ -59,7 +58,7 @@ class ProdBeans {
     fun testMongoConnection(
         buildProperty: BuildProperties,
         alertRepo: AlertRepository,
-        @Value("\${spring.data.mongodb.uri}") mongoUrl: String
+        @Value("\${spring.mongodb.uri}") mongoUrl: String
     ): ApplicationRunner {
         return ApplicationRunner {
 

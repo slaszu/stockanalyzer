@@ -1,6 +1,5 @@
 package pl.slaszu.stockanalyzer.infrastructure.publisher
 
-import com.fasterxml.jackson.databind.ObjectMapper
 import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.redouane59.twitter.TwitterClient
 import io.github.redouane59.twitter.signature.TwitterCredentials
@@ -21,7 +20,7 @@ data class TwitterConfig(
 class Beans {
 
     @Bean
-    fun getTwitterClient(objMapper: ObjectMapper, twitterConfig: TwitterConfig): TwitterClient {
+    fun getTwitterClient(twitterConfig: TwitterConfig): TwitterClient {
 
         val logger = KotlinLogging.logger { }
         logger.debug { twitterConfig.toString() }

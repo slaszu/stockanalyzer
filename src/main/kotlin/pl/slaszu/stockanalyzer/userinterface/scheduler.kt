@@ -6,7 +6,6 @@ import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.stereotype.Service
 import pl.slaszu.stockanalyzer.application.CloseAlerts
 import pl.slaszu.stockanalyzer.application.CreateAlerts
-import pl.slaszu.stockanalyzer.application.CreateReport
 
 val logger = KotlinLogging.logger { }
 
@@ -15,7 +14,6 @@ val logger = KotlinLogging.logger { }
 class Scheduler(
     val createAlerts: CreateAlerts,
     val closeAlerts: CloseAlerts,
-    val createReport: CreateReport
 ) {
 
     @Scheduled(cron = "0 * * * * *")
@@ -47,10 +45,4 @@ class Scheduler(
         logger.info { "Scheduler:runCheckAndCloseAlerts 30 andClose=true" }
         this.closeAlerts.runForDaysAfter(30, true)
     }
-
-    /*@Scheduled(cron = "0 0 18 * * SUN")
-    fun runCreateWeekReport() {
-        logger.info { "Scheduler:runCreateWeekReport 7" }
-        this.createReport.runForDaysAfter(7)
-    }*/
 }
