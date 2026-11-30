@@ -10,3 +10,7 @@ cmd="curl -L $repo -o ./stockanalyzer-github-release"
 
 echo "Command: $cmd"
 eval $cmd
+
+chmod="chmod +x ./stockanalyzer-github-release"
+echo "Command: $chmod"
+eval $chmod

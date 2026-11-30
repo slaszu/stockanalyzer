@@ -4,7 +4,7 @@ echo "Use --build option to rebuild containers"
 options=('--build')
 optionsArgs=()
 
-dockerComposeTypes=('mongo' 'app' 'builder')
+dockerComposeTypes=('mongo' 'github' 'builder')
 dockerComposeTypesArgs=()
 
 #prepare composer types
@@ -27,11 +27,13 @@ if [ ${#optionsArgs[@]} -eq 0 ]; then
     optionsArgs+=( "up -d" )
 fi
 if [ ${#dockerComposeTypesArgs[@]} -eq 0 ]; then
-    echo "Start all services ..."
+    echo "available types ..."
     for name in "${dockerComposeTypes[@]}"
     do
+        echo "  $name"
         dockerComposeTypesArgs+=( $name )
     done
+    exit
 fi
 
 #prepare cmd

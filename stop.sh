@@ -2,7 +2,7 @@
 
 options=('--all')
 optionsArgs=()
-dockerComposeTypes=('mongo' 'app')
+dockerComposeTypes=('mongo' 'github' 'builder')
 
 dockerComposeTypesArgs=()
 
@@ -35,8 +35,13 @@ done
 
 #default, without arg
 if [ ${#dockerComposeTypesArgs[@]} -eq 0 ]; then
-    echo "Use only app ..."
-    dockerComposeTypesArgs+=( 'app' )
+    echo "available types ..."
+    for name in "${dockerComposeTypes[@]}"
+    do
+      echo "  $name"
+      dockerComposeTypesArgs+=( $name )
+    done
+    exit
 fi
 
 

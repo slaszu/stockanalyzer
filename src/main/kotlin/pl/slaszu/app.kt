@@ -24,7 +24,6 @@ import pl.slaszu.stockanalyzer.infrastructure.publisher.TwitterConfig
 )
 @EnableScheduling
 @EnableAsync
-
 class App
 
 fun main(args: Array<String>) {
