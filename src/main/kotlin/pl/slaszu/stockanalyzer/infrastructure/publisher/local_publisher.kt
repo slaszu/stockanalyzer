@@ -2,7 +2,6 @@ package pl.slaszu.stockanalyzer.infrastructure.publisher
 
 import io.github.oshai.kotlinlogging.KLogger
 import io.github.oshai.kotlinlogging.KotlinLogging
-import org.springframework.context.annotation.Profile
 import org.springframework.stereotype.Service
 import pl.slaszu.shared_kernel.domain.toFile
 import pl.slaszu.stockanalyzer.domain.publisher.Publisher
@@ -10,7 +9,6 @@ import kotlin.random.Random
 
 
 @Service
-@Profile(value = ["test", "default"])
 class TestPublisher(
     val logger: KLogger = KotlinLogging.logger { }
 ) : Publisher {

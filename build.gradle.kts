@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "pl.slaszu"
-version = "4.0.0"
+version = "4.0.2"
 tasks.bootJar {
     this.archiveFileName.set("${project.name}.jar")
 }
@@ -35,7 +35,7 @@ dependencies {
     implementation("io.github.oshai:kotlin-logging-jvm:5.1.0")
     implementation("io.github.redouane59.twitter:twittered:2.23")
     implementation("com.twitter.twittertext:twitter-text:3.1.0")
-    implementation("io.qdrant:client:1.11.0")
+    implementation("io.qdrant:client:1.9.1")
     implementation("com.google.protobuf:protobuf-java:3.24.0")
 
     implementation("org.jetbrains.bio:viktor:1.2.0")

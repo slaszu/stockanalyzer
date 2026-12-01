@@ -37,7 +37,7 @@ class CreateAlerts(
 
 
         stockCodeList.filter {
-            it.code != null // remove if code is null
+            !it.code.isNullOrBlank() // remove if code is null or blank
         }.filter {
             val find = activeAlerts.find { alert ->
                 alert.stockCode == it.code
@@ -46,6 +46,7 @@ class CreateAlerts(
         }.also {
             logger.debug { "StockCodeList has ${it.size} qty after filter" }
         }.forEach {
+            logger.debug { "Processing stock: $it" }
             val stockPriceList = this.stockProvider.getStockPriceList(it.code!!)
             val signals = this.signalProvider.getSignals(stockPriceList)
 

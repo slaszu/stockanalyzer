@@ -1,18 +1,16 @@
 package pl.slaszu.stockanalyzer.infrastructure.publisher
 
+//import io.sentry.Sentry
 import io.github.oshai.kotlinlogging.KLogger
 import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.redouane59.twitter.TwitterClient
 import io.github.redouane59.twitter.dto.tweet.MediaCategory
 import io.github.redouane59.twitter.dto.tweet.TweetParameters
-//import io.sentry.Sentry
-import org.springframework.context.annotation.Profile
 import org.springframework.stereotype.Service
 import pl.slaszu.stockanalyzer.domain.publisher.Publisher
 
 
 @Service
-@Profile("prod")
 class TwitterPublisher(
     val twitterClient: TwitterClient,
     val logger: KLogger = KotlinLogging.logger { }

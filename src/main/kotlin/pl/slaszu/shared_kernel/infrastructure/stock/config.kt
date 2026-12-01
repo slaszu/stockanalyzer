@@ -11,6 +11,11 @@ data class StockApiParams(val url: String) {
 
 }
 
+@ConfigurationProperties(prefix = "stockanalyzer")
+data class StockAnalyzerParams(val env: String) {
+
+}
+
 @Configuration("stockBeans")
 class Beans(val params: StockApiParams) {
 

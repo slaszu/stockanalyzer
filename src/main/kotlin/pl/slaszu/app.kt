@@ -8,19 +8,20 @@ import org.springframework.boot.info.BuildProperties
 import org.springframework.boot.runApplication
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
-import org.springframework.context.annotation.Profile
+import org.springframework.core.annotation.Order
 import org.springframework.data.mongodb.repository.config.EnableMongoRepositories
 import org.springframework.scheduling.annotation.EnableAsync
 import org.springframework.scheduling.annotation.EnableScheduling
 import pl.slaszu.recommendation.infrastructure.QdrantConfig
 import pl.slaszu.shared_kernel.domain.alert.AlertRepository
+import pl.slaszu.shared_kernel.infrastructure.stock.StockAnalyzerParams
 import pl.slaszu.shared_kernel.infrastructure.stock.StockApiParams
 import pl.slaszu.stockanalyzer.infrastructure.publisher.TwitterConfig
 
 @SpringBootApplication
 @EnableMongoRepositories
 @EnableConfigurationProperties(
-    StockApiParams::class, TwitterConfig::class, QdrantConfig::class
+    StockApiParams::class, TwitterConfig::class, QdrantConfig::class, StockAnalyzerParams::class
 )
 @EnableScheduling
 @EnableAsync
@@ -35,35 +36,25 @@ fun main(args: Array<String>) {
 @Configuration
 class ProdBeans {
 
-//    @Bean
-//    fun sentryInit(): ApplicationRunner {
-//        return ApplicationRunner {
-//            Sentry.init { options ->
-//                options.dsn = "https://91448fb4cf34aae51004514cd4526af3@o74341.ingest.us.sentry.io/4507126154657792"
-//                // Set tracesSampleRate to 1.0 to capture 100% of transactions for performance monitoring.
-//                // We recommend adjusting this value in production.
-//                //options.tracesSampleRate = 1.0
-//
-//                // When first trying Sentry it's good to see what the SDK is doing:
-//                options.isDebug = true
-//            }
-//
-//            println("sentry init done")
-//        }
-//    }
-
     @Bean
-    @Profile("!test")
+    @Order(2)
     fun testMongoConnection(
+        stockAnalyzerParams: StockAnalyzerParams,
         buildProperty: BuildProperties,
         alertRepo: AlertRepository,
         @Value("\${spring.mongodb.uri}") mongoUrl: String
     ): ApplicationRunner {
         return ApplicationRunner {
 
+            if (stockAnalyzerParams.env == "test") {
+                println("testMongoConnection skipped (stockanalyzer.env=${stockAnalyzerParams.env})")
+                return@ApplicationRunner
+            }
+
             buildProperty.forEach {
                 println("${it.key} => ${it.value}")
             }
+            println(stockAnalyzerParams)
 
             println("$mongoUrl")
             val findAll = alertRepo.findAll()

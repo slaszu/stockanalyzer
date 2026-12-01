@@ -24,10 +24,12 @@ class QdrantSaveRepository(
     override fun save(vector: StockVector, payload: RecommendationPayload) {
 
         if (!vector.hasValidSize()) {
+            logger.debug { "QdrantSaveRepository:save vector has invalid size, expected ${StockVector.VECTOR_SIZE}, got ${vector.priceVector.size} and ${vector.volumeVector.size}" }
             return;
         }
 
         if (payload.getId() == null) {
+            logger.debug { "QdrantSaveRepository:save payload has null id, payload = $payload" }
             return;
         }
 
@@ -65,11 +67,37 @@ class QdrantSaveRepository(
                             "volume" to VectorParams.newBuilder()
                                 .setDistance(Collections.Distance.Cosine)
                                 .setSize(StockVector.VECTOR_SIZE.toLong())
-                                .build()
+                                .build(),
+
                         )
                     ).get().also {
                         this.logger.debug { "${this.qdrantConfig.collectionName} create result = $it" }
                     }
+                }
+
+                // Indeks payload dla filtrowania po alertTweetId (typ KEYWORD)
+                this.qdrantClient.createPayloadIndexAsync(
+                    this.qdrantConfig.collectionName,
+                    "alertTweetId",
+                    Collections.PayloadSchemaType.Keyword,
+                    null, // opcjonalne PayloadIndexParams
+                    null, // opcjonalne wait (Boolean)
+                    null,  // opcjonalne ordering (WriteOrdering)
+                    null, // opcjonalne timeout (Duration)
+                ).get().also {
+                    this.logger.debug { "${this.qdrantConfig.collectionName} payload index alertTweetId result = $it" }
+                }
+
+                this.qdrantClient.createPayloadIndexAsync(
+                    this.qdrantConfig.collectionName,
+                    "stockCode",
+                    Collections.PayloadSchemaType.Keyword,
+                    null, // opcjonalne PayloadIndexParams
+                    null, // opcjonalne wait (Boolean)
+                    null,  // opcjonalne ordering (WriteOrdering)
+                    null, // opcjonalne timeout (Duration)
+                ).get().also {
+                    this.logger.debug { "${this.qdrantConfig.collectionName} payload index stockCode result = $it" }
                 }
             }
     }

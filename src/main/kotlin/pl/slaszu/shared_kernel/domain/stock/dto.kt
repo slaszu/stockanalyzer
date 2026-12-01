@@ -13,10 +13,11 @@ data class StockPriceDto(
     val priceLow: Float,
     val price: Float,
     val volume: Int,
-    val amount: Int,
     @JsonFormat(pattern = "yyyy-MM-dd")
     val date: LocalDate,
     @JsonFormat(pattern = "yyyy-MM-dd'T'HH:mm:ss")
     val updatedAt: LocalDateTime
 ) {
+    val amount: Int
+        get() = (price * volume).toInt()
 }

@@ -5,7 +5,6 @@ import kotlinx.datetime.LocalDateTime
 import kotlinx.datetime.toJavaLocalDateTime
 import org.springframework.boot.ApplicationRunner
 import org.springframework.context.annotation.Configuration
-import org.springframework.context.annotation.Profile
 import pl.slaszu.recommendation.application.RecommendationForAlert
 import pl.slaszu.shared_kernel.domain.alert.AlertModel
 import pl.slaszu.shared_kernel.domain.alert.CloseAlertModel
@@ -17,7 +16,6 @@ import kotlin.random.Random
 
 
 @Configuration
-@Profile("default")
 class LocalTest(
     private val createAlert: CreateAlerts,
     private val closeAlerts: CloseAlerts,
@@ -34,7 +32,7 @@ class LocalTest(
         }
     }
 
-    //@Bean
+    ///@Bean
     fun createAlert(): ApplicationRunner = ApplicationRunner { createAlert.run() }
 
     //@Bean
