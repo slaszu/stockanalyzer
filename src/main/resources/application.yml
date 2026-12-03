@@ -4,6 +4,8 @@ stockanalyzer:
 
 stock-api:
   url: ${GPW_API_URL}
+  username: ${GPW_API_USER}
+  password: ${GPW_API_PASSWORD}
 
 twitter-config:
   apiKey: ${TWITTER_apiKey}

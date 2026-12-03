@@ -4,29 +4,51 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import org.springframework.boot.context.properties.ConfigurationProperties
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
+import org.springframework.http.client.SimpleClientHttpRequestFactory
 import org.springframework.web.client.RestClient
+import java.time.Duration
 
 @ConfigurationProperties(prefix = "stock-api")
-data class StockApiParams(val url: String) {
-
+data class StockApiParams(
+    val url: String,
+    val username: String? = null,
+    val password: String? = null
+) {
+    override fun toString(): String =
+        "StockApiParams(url='$url', username='$username', password='***')"
 }
 
 @ConfigurationProperties(prefix = "stockanalyzer")
-data class StockAnalyzerParams(val env: String) {
-
-}
+data class StockAnalyzerParams(val env: String)
 
 @Configuration("stockBeans")
-class Beans(val params: StockApiParams) {
+class Beans(private val params: StockApiParams) {
+
+    private val logger = KotlinLogging.logger { }
 
     init {
-        val logger = KotlinLogging.logger { }
         logger.debug { params }
     }
 
-
     @Bean
-    fun getRestTemplate(): RestTemplate {
-        return RestTemplate()
+    fun stockApiRestClient(builder: RestClient.Builder): RestClient {
+        val requestFactory = SimpleClientHttpRequestFactory().apply {
+            setConnectTimeout(Duration.ofSeconds(5))
+            setReadTimeout(Duration.ofSeconds(15))
+        }
+
+        val configuredBuilder = builder
+            .requestFactory(requestFactory)
+            .baseUrl(params.url)
+
+        val user = params.username
+        val password = params.password
+        if (!user.isNullOrBlank() && !password.isNullOrEmpty()) {
+            configuredBuilder.defaultHeaders { headers ->
+                headers.setBasicAuth(user, password)
+            }
+        }
+
+        return configuredBuilder.build()
     }
 }
