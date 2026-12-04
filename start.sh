@@ -50,7 +50,7 @@ do
 done
 
 echo "Create network for sure"
-eval "docker network create stockanalyzer-network"
+eval "docker network create gpw-network"
 
 echo "Start cmd : $cmd"
 eval $cmd
