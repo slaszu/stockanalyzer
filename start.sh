@@ -37,12 +37,12 @@ if [ ${#dockerComposeTypesArgs[@]} -eq 0 ]; then
 fi
 
 #prepare cmd
-cmd="docker-compose";
+cmd="docker compose";
 
 
 for name in "${dockerComposeTypesArgs[@]}"
 do
-    cmd="$cmd -f docker compose-$name.yml"
+    cmd="$cmd -f docker-compose-$name.yml"
 done
 for name in "${optionsArgs[@]}"
 do
