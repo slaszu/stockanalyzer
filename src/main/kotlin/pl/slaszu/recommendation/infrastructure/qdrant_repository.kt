@@ -71,7 +71,7 @@ class QdrantSaveRepository(
 
                         )
                     ).get().also {
-                        this.logger.debug { "${this.qdrantConfig.collectionName} create result = $it" }
+                        this.logger.debug { "${this.qdrantConfig.collectionName} create result = ${it.result}" }
                     }
                 }
 
@@ -85,7 +85,7 @@ class QdrantSaveRepository(
                     null,  // opcjonalne ordering (WriteOrdering)
                     null, // opcjonalne timeout (Duration)
                 ).get().also {
-                    this.logger.debug { "${this.qdrantConfig.collectionName} payload index alertTweetId result = $it" }
+                    this.logger.debug { "${this.qdrantConfig.collectionName} payload index alertTweetId status = ${it.status}, operationId = ${it.operationId}" }
                 }
 
                 this.qdrantClient.createPayloadIndexAsync(
@@ -97,7 +97,7 @@ class QdrantSaveRepository(
                     null,  // opcjonalne ordering (WriteOrdering)
                     null, // opcjonalne timeout (Duration)
                 ).get().also {
-                    this.logger.debug { "${this.qdrantConfig.collectionName} payload index stockCode result = $it" }
+                    this.logger.debug { "${this.qdrantConfig.collectionName} payload index stockCode status = ${it.status}, operationId = ${it.operationId}" }
                 }
             }
     }

@@ -1,11 +1,14 @@
 package pl.slaszu.shared_kernel.infrastructure.stock
 
 import io.github.oshai.kotlinlogging.KotlinLogging
+import org.springframework.aot.hint.annotation.RegisterReflectionForBinding
 import org.springframework.boot.context.properties.ConfigurationProperties
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.http.client.SimpleClientHttpRequestFactory
 import org.springframework.web.client.RestClient
+import pl.slaszu.shared_kernel.domain.stock.StockDto
+import pl.slaszu.shared_kernel.domain.stock.StockPriceDto
 import java.time.Duration
 
 @ConfigurationProperties(prefix = "stock-api")
@@ -22,6 +25,7 @@ data class StockApiParams(
 data class StockAnalyzerParams(val env: String)
 
 @Configuration("stockBeans")
+@RegisterReflectionForBinding(StockDto::class, StockPriceDto::class)
 class Beans(private val params: StockApiParams) {
 
     private val logger = KotlinLogging.logger { }
