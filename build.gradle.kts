@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "pl.slaszu"
-version = "4.0.4"
+version = "4.0.5"
 tasks.bootJar {
     this.archiveFileName.set("${project.name}.jar")
 }
@@ -30,6 +30,7 @@ repositories {
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-data-mongodb")
     implementation("org.springframework.boot:spring-boot-starter-restclient")
+    implementation("org.springframework.boot:spring-boot-starter-mustache")
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
     implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.6.0")
     implementation("io.github.oshai:kotlin-logging-jvm:5.1.0")
@@ -41,6 +42,10 @@ dependencies {
     implementation("org.jetbrains.bio:viktor:1.2.0")
     implementation("org.jetbrains.kotlinx:kandy-lets-plot:0.7.0")
     implementation("org.jetbrains.kotlinx:kotlin-statistics-jvm:0.3.0")
+
+    implementation("com.google.apis:google-api-services-blogger:v3-rev20221220-2.0.0")
+    implementation("com.google.api-client:google-api-client:2.0.0")
+    implementation("com.google.oauth-client:google-oauth-client-jetty:1.34.1")
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
     testImplementation("org.testcontainers:testcontainers:1.18.1")
