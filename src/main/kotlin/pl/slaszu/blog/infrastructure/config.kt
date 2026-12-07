@@ -1,18 +1,29 @@
 package pl.slaszu.blog.infrastructure
 
 import com.google.api.client.auth.oauth2.Credential
+import com.google.api.client.auth.oauth2.StoredCredential
+import com.google.api.client.auth.oauth2.TokenErrorResponse
+import com.google.api.client.auth.oauth2.TokenResponse
 import com.google.api.client.extensions.java6.auth.oauth2.AuthorizationCodeInstalledApp
 import com.google.api.client.extensions.jetty.auth.oauth2.LocalServerReceiver
 import com.google.api.client.googleapis.auth.oauth2.GoogleAuthorizationCodeFlow
 import com.google.api.client.googleapis.auth.oauth2.GoogleClientSecrets
+import com.google.api.client.googleapis.auth.oauth2.GoogleTokenResponse
+import com.google.api.client.googleapis.json.GoogleJsonError
+import com.google.api.client.googleapis.json.GoogleJsonResponseException
 import com.google.api.client.http.javanet.NetHttpTransport
 import com.google.api.client.json.gson.GsonFactory
 import com.google.api.client.util.store.FileDataStoreFactory
 import com.google.api.services.blogger.Blogger
 import com.google.api.services.blogger.BloggerScopes
+import com.google.api.services.blogger.model.Post
+import org.springframework.aot.hint.MemberCategory
+import org.springframework.aot.hint.RuntimeHints
+import org.springframework.aot.hint.RuntimeHintsRegistrar
 import org.springframework.boot.context.properties.ConfigurationProperties
 import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
+import org.springframework.context.annotation.ImportRuntimeHints
 import org.springframework.context.annotation.Primary
 import pl.slaszu.blog.domain.BlogClient
 import pl.slaszu.shared_kernel.infrastructure.stock.StockAnalyzerParams
@@ -27,6 +38,7 @@ data class BloggerConfig(
 )
 
 @Configuration
+@ImportRuntimeHints(BloggerRuntimeHints::class)
 class BloggerConfiguration {
 
     val jsonFactory = GsonFactory()
@@ -80,4 +92,37 @@ class BloggerConfiguration {
         return credential
     }
 
+}
+
+class BloggerRuntimeHints : RuntimeHintsRegistrar {
+    override fun registerHints(hints: RuntimeHints, classLoader: ClassLoader?) {
+        val reflectionClasses = listOf(
+            GoogleClientSecrets::class.java,
+            GoogleClientSecrets.Details::class.java,
+            TokenResponse::class.java,
+            TokenErrorResponse::class.java,
+            GoogleTokenResponse::class.java,
+            GoogleJsonResponseException::class.java,
+            GoogleJsonError::class.java,
+            GoogleJsonError.ErrorInfo::class.java,
+            StoredCredential::class.java,
+            Post::class.java,
+            Post.Author::class.java,
+            Post.Blog::class.java,
+            Post.Images::class.java,
+            Post.Location::class.java,
+            Post.Replies::class.java,
+        )
+
+        reflectionClasses.forEach { clazz ->
+            hints.reflection().registerType(
+                clazz,
+                MemberCategory.INVOKE_DECLARED_CONSTRUCTORS,
+                MemberCategory.DECLARED_FIELDS,
+                MemberCategory.INVOKE_DECLARED_METHODS,
+            )
+        }
+
+        hints.serialization().registerType(StoredCredential::class.java)
+    }
 }
