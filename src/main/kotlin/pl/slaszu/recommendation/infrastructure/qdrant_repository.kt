@@ -73,31 +73,32 @@ class QdrantSaveRepository(
                     ).get().also {
                         this.logger.debug { "${this.qdrantConfig.collectionName} create result = ${it.result}" }
                     }
-                }
 
-                // Indeks payload dla filtrowania po alertTweetId (typ KEYWORD)
-                this.qdrantClient.createPayloadIndexAsync(
-                    this.qdrantConfig.collectionName,
-                    "alertTweetId",
-                    Collections.PayloadSchemaType.Keyword,
-                    null, // opcjonalne PayloadIndexParams
-                    null, // opcjonalne wait (Boolean)
-                    null,  // opcjonalne ordering (WriteOrdering)
-                    null, // opcjonalne timeout (Duration)
-                ).get().also {
-                    this.logger.debug { "${this.qdrantConfig.collectionName} payload index alertTweetId status = ${it.status}, operationId = ${it.operationId}" }
-                }
 
-                this.qdrantClient.createPayloadIndexAsync(
-                    this.qdrantConfig.collectionName,
-                    "stockCode",
-                    Collections.PayloadSchemaType.Keyword,
-                    null, // opcjonalne PayloadIndexParams
-                    null, // opcjonalne wait (Boolean)
-                    null,  // opcjonalne ordering (WriteOrdering)
-                    null, // opcjonalne timeout (Duration)
-                ).get().also {
-                    this.logger.debug { "${this.qdrantConfig.collectionName} payload index stockCode status = ${it.status}, operationId = ${it.operationId}" }
+                    // Indeks payload dla filtrowania po alertTweetId (typ KEYWORD)
+                    this.qdrantClient.createPayloadIndexAsync(
+                        this.qdrantConfig.collectionName,
+                        "alertTweetId",
+                        Collections.PayloadSchemaType.Keyword,
+                        null, // opcjonalne PayloadIndexParams
+                        null, // opcjonalne wait (Boolean)
+                        null,  // opcjonalne ordering (WriteOrdering)
+                        null, // opcjonalne timeout (Duration)
+                    ).get().also {
+                        this.logger.debug { "${this.qdrantConfig.collectionName} payload index alertTweetId status = ${it.status}, operationId = ${it.operationId}" }
+                    }
+
+                    this.qdrantClient.createPayloadIndexAsync(
+                        this.qdrantConfig.collectionName,
+                        "stockCode",
+                        Collections.PayloadSchemaType.Keyword,
+                        null, // opcjonalne PayloadIndexParams
+                        null, // opcjonalne wait (Boolean)
+                        null,  // opcjonalne ordering (WriteOrdering)
+                        null, // opcjonalne timeout (Duration)
+                    ).get().also {
+                        this.logger.debug { "${this.qdrantConfig.collectionName} payload index stockCode status = ${it.status}, operationId = ${it.operationId}" }
+                    }
                 }
             }
     }
