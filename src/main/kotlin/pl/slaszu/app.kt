@@ -12,6 +12,7 @@ import org.springframework.core.annotation.Order
 import org.springframework.data.mongodb.repository.config.EnableMongoRepositories
 import org.springframework.scheduling.annotation.EnableAsync
 import org.springframework.scheduling.annotation.EnableScheduling
+import pl.slaszu.blog.infrastructure.BloggerConfig
 import pl.slaszu.recommendation.infrastructure.QdrantConfig
 import pl.slaszu.shared_kernel.domain.alert.AlertRepository
 import pl.slaszu.shared_kernel.infrastructure.stock.StockAnalyzerParams
@@ -21,7 +22,7 @@ import pl.slaszu.stockanalyzer.infrastructure.publisher.TwitterConfig
 @SpringBootApplication
 @EnableMongoRepositories
 @EnableConfigurationProperties(
-    StockApiParams::class, TwitterConfig::class, QdrantConfig::class, StockAnalyzerParams::class
+    StockApiParams::class, TwitterConfig::class, QdrantConfig::class, StockAnalyzerParams::class, BloggerConfig::class
 )
 @EnableScheduling
 @EnableAsync

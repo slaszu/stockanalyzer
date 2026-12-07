@@ -1,13 +1,11 @@
 package pl.slaszu.blog.infrastructure
 
 import io.github.oshai.kotlinlogging.KotlinLogging
-import org.springframework.context.annotation.Profile
 import org.springframework.stereotype.Service
 import pl.slaszu.blog.domain.BlogClient
 import pl.slaszu.blog.domain.BlogPostModel
 
 @Service
-@Profile(value = ["test", "default"])
 class LocalClient : BlogClient {
 
     private val logger = KotlinLogging.logger { }
