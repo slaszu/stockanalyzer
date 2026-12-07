@@ -12,6 +12,7 @@ services:
     env_file:
       - ./config_credentials/docker.env
     volumes:
+      - ./config_credentials/:/app-build/config_credentials/
       - ./stockanalyzer-github-release:/app-build/stockanalyzer
     networks:
       - gpw-network
