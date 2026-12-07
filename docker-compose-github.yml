@@ -15,7 +15,7 @@ services:
       - ./stockanalyzer-github-release:/app-build/stockanalyzer
     networks:
       - gpw-network
-    entrypoint: ["/app-build/stockanalyzer", "-Djava.awt.headless=true"]
+    entrypoint: ["/app-build/stockanalyzer", "-Djava.awt.headless=true", "-Djava.library.path=/usr/lib/jvm/java-21-openjdk-amd64/lib:/usr/lib:/lib"]
 
 networks:
   gpw-network:
