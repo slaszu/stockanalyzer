@@ -1,0 +1,19 @@
+FROM --platform=linux/amd64 container-registry.oracle.com/graalvm/native-image:25 AS graalvm
+
+RUN mkdir -p /tmp/awt-libs && \
+    LIB_DIR="$(dirname "$(dirname "$(readlink -f "$(which java)")")")/lib" && \
+    for f in libawt.so libawt_headless.so libfontmanager.so libjavajpeg.so liblcms.so; do \
+        [ -f "$LIB_DIR/$f" ] && cp "$LIB_DIR/$f" /tmp/awt-libs/ || true; \
+    done && \
+    test -f /tmp/awt-libs/libawt.so
+
+FROM --platform=linux/amd64 ubuntu:24.04
+
+RUN apt-get update && apt-get install -y --no-install-recommends \
+    fontconfig \
+    libfreetype6 \
+    fonts-dejavu-core \
+    && rm -rf /var/lib/apt/lists/*
+
+COPY --from=graalvm /tmp/awt-libs/*.so /usr/lib/
+RUN ldconfig

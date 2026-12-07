@@ -2,7 +2,9 @@ version: '3.1'
 services:
   stockanalyzer:
     platform: linux/amd64
-    image: ubuntu:24.04
+    build:
+      context: .
+      dockerfile: ./.docker/DockerfileGithub
     container_name: stockanalyzer
     environment:
       - TZ=Europe/Warsaw
@@ -13,7 +15,7 @@ services:
       - ./stockanalyzer-github-release:/app-build/stockanalyzer
     networks:
       - gpw-network
-    entrypoint: /app-build/stockanalyzer
+    entrypoint: ["/app-build/stockanalyzer", "-Djava.awt.headless=true"]
 
 networks:
   gpw-network:
