@@ -123,6 +123,12 @@ class BloggerRuntimeHints : RuntimeHintsRegistrar {
             )
         }
 
-        hints.serialization().registerType(StoredCredential::class.java)
+        listOf(
+            StoredCredential::class.java,
+            java.util.HashMap::class.java,
+            java.lang.Long::class.java,
+            java.lang.Number::class.java,
+            ByteArray::class.java,
+        ).forEach { hints.serialization().registerType(it) }
     }
 }
