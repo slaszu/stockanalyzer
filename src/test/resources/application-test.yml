@@ -1,5 +1,8 @@
+stockanalyzer:
+  # prod, test, default
+  env: test
+
 spring:
-  data:
-    mongodb:
-      uri: "mongodb://localhost:${mongodb.container.port}/"
-      database: "stockanalyzer"
+  mongodb:
+    uri: "mongodb://localhost:${mongodb.container.port}/"
+    database: "stockanalyzer"

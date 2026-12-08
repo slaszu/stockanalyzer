@@ -59,7 +59,15 @@ class BloggerConfiguration {
     }
 
     @Bean
-    fun getPreparedBloggerObject(bloggerConfig: BloggerConfig): Blogger {
+    fun getPreparedBloggerObject(
+        stockAnalyzerParams: StockAnalyzerParams,
+        bloggerConfig: BloggerConfig
+    ): Blogger {
+        if (stockAnalyzerParams.env != "prod") {
+            return Blogger.Builder(httpTransport, jsonFactory, null)
+                .setApplicationName("Blogger-PostsInsert-Snippet/1.0")
+                .build()
+        }
 
         val credential = this.getCredentials(bloggerConfig)
         return Blogger.Builder(httpTransport, jsonFactory, credential)

@@ -47,6 +47,7 @@ class ProdBeans {
     ): ApplicationRunner {
         return ApplicationRunner {
 
+            println(stockAnalyzerParams)
             if (stockAnalyzerParams.env == "test") {
                 println("testMongoConnection skipped (stockanalyzer.env=${stockAnalyzerParams.env})")
                 return@ApplicationRunner
@@ -55,7 +56,6 @@ class ProdBeans {
             buildProperty.forEach {
                 println("${it.key} => ${it.value}")
             }
-            println(stockAnalyzerParams)
 
             println("$mongoUrl")
             val findAll = alertRepo.findAll()
