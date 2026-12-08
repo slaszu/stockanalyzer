@@ -6,7 +6,7 @@ import org.springframework.context.annotation.Bean
 import org.springframework.context.annotation.Configuration
 import org.springframework.core.annotation.Order
 import pl.slaszu.recommendation.domain.RecommendationRepositoryFillService
-import pl.slaszu.shared_kernel.infrastructure.stock.StockAnalyzerParams
+import pl.slaszu.shared_kernel.domain.StockAnalyzerParams
 
 @Configuration
 class RecommendationBoot(

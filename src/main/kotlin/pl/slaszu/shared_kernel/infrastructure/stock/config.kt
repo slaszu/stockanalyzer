@@ -21,9 +21,6 @@ data class StockApiParams(
         "StockApiParams(url='$url', username='$username', password='***')"
 }
 
-@ConfigurationProperties(prefix = "stockanalyzer")
-data class StockAnalyzerParams(val env: String)
-
 @Configuration("stockBeans")
 @RegisterReflectionForBinding(StockDto::class, StockPriceDto::class)
 class Beans(private val params: StockApiParams) {

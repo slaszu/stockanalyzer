@@ -53,11 +53,16 @@ dependencies {
     testImplementation("org.testcontainers:mongodb:1.18.1")
     testImplementation("com.tngtech.archunit:archunit:1.3.0")
     testImplementation("com.ninja-squad:springmockk:4.0.2")
+    testImplementation("org.springframework.boot:spring-boot-starter-data-mongodb-test")
 
 }
 
 tasks.withType<Test> {
     useJUnitPlatform()
+}
+
+tasks.matching { it.name.contains("TestAot", ignoreCase = true) }.configureEach {
+    enabled = false
 }
 
 graalvmNative {

@@ -3,7 +3,7 @@ package pl.slaszu.stockanalyzer.userinterface
 import io.github.oshai.kotlinlogging.KotlinLogging
 import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.stereotype.Service
-import pl.slaszu.shared_kernel.infrastructure.stock.StockAnalyzerParams
+import pl.slaszu.shared_kernel.domain.StockAnalyzerParams
 import pl.slaszu.stockanalyzer.application.CloseAlerts
 import pl.slaszu.stockanalyzer.application.CreateAlerts
 

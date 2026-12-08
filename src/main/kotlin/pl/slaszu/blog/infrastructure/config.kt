@@ -26,7 +26,7 @@ import org.springframework.context.annotation.Configuration
 import org.springframework.context.annotation.ImportRuntimeHints
 import org.springframework.context.annotation.Primary
 import pl.slaszu.blog.domain.BlogClient
-import pl.slaszu.shared_kernel.infrastructure.stock.StockAnalyzerParams
+import pl.slaszu.shared_kernel.domain.StockAnalyzerParams
 import java.io.File
 
 

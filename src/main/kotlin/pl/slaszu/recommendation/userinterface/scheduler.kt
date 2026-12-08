@@ -4,7 +4,7 @@ import io.github.oshai.kotlinlogging.KotlinLogging
 import org.springframework.scheduling.annotation.Scheduled
 import org.springframework.stereotype.Service
 import pl.slaszu.recommendation.domain.RecommendationRepositoryFillService
-import pl.slaszu.shared_kernel.infrastructure.stock.StockAnalyzerParams
+import pl.slaszu.shared_kernel.domain.StockAnalyzerParams
 
 @Service
 class SchedulerRecommendation(
