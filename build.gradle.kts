@@ -48,9 +48,9 @@ dependencies {
     implementation("com.google.oauth-client:google-oauth-client-jetty:1.34.1")
 
     testImplementation("org.springframework.boot:spring-boot-starter-test")
-    testImplementation("org.testcontainers:testcontainers:1.18.1")
-    testImplementation("org.testcontainers:junit-jupiter:1.18.1")
-    testImplementation("org.testcontainers:mongodb:1.18.1")
+    testImplementation("org.testcontainers:testcontainers:1.21.4")
+    testImplementation("org.testcontainers:junit-jupiter:1.21.4")
+    testImplementation("org.testcontainers:mongodb:1.21.4")
     testImplementation("com.tngtech.archunit:archunit:1.3.0")
     testImplementation("com.ninja-squad:springmockk:4.0.2")
     testImplementation("org.springframework.boot:spring-boot-starter-data-mongodb-test")
