@@ -8,6 +8,7 @@ services:
     container_name: stockanalyzer
     environment:
       - TZ=Europe/Warsaw
+      - LD_LIBRARY_PATH=/usr/lib/jvm/java-21-openjdk-amd64/lib:/usr/lib/jvm/java-21-openjdk-amd64/lib/server
     working_dir: /app-build
     env_file:
       - ./config_credentials/docker.env
