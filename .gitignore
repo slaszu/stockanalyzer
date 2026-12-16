@@ -41,3 +41,4 @@ config_credentials/
 .DS_Store
 /stockanalyzer-github-release.jar
 /src/main/kotlin/pl/slaszu/tests.kt
+/.agents/
