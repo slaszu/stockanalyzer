@@ -1,0 +1,68 @@
+package pl.slaszu.stockanalyzer.infrastructure.chart
+
+import org.springframework.aot.hint.MemberCategory
+import org.springframework.aot.hint.RuntimeHints
+import org.springframework.aot.hint.RuntimeHintsRegistrar
+import org.springframework.aot.hint.TypeReference
+import org.springframework.context.annotation.Configuration
+import org.springframework.context.annotation.ImportRuntimeHints
+
+@Configuration
+@ImportRuntimeHints(BatikRuntimeHints::class)
+class ChartConfiguration
+
+class BatikRuntimeHints : RuntimeHintsRegistrar {
+    override fun registerHints(hints: RuntimeHints, classLoader: ClassLoader?) {
+        // Batik resources (XMLResourceDescriptor.properties, UserAgentStyleSheet.css, DTDs, etc.)
+        hints.resources().registerPattern("org/apache/batik/.*")
+        hints.resources().registerPattern("META-INF/services/org.apache.batik.*")
+        hints.resources().registerPattern("META-INF/imports/script.txt")
+        hints.resources().registerPattern("letsPlotKotlinAPI/.*")
+
+        // Batik i18n ResourceBundles
+        listOf(
+            "org.apache.batik.anim.resources.Messages",
+            "org.apache.batik.ext.awt.image.spi.resources.Messages",
+            "org.apache.batik.ext.swing.resources.Messages",
+            "org.apache.batik.bridge.resources.Messages",
+            "org.apache.batik.css.engine.resources.Messages",
+            "org.apache.batik.css.engine.value.resources.Messages",
+            "org.apache.batik.css.parser.resources.Messages",
+            "org.apache.batik.dom.resources.Messages",
+            "org.apache.batik.parser.resources.Messages",
+            "org.apache.batik.parser.style.resources.Messages",
+            "org.apache.batik.script.rhino.resources.messages",
+            "org.apache.batik.dom.svg.resources.Messages",
+            "org.apache.batik.svggen.font.resources.Messages",
+            "org.apache.batik.transcoder.image.resources.Messages",
+            "org.apache.batik.util.io.resources.Messages",
+            "org.apache.batik.util.resources.Messages",
+            "org.apache.batik.xml.scanner.resources.Messages",
+        ).forEach { bundle ->
+            hints.resources().registerResourceBundle(bundle)
+        }
+
+        // Batik classes instantiated dynamically via Class.forName / META-INF/services
+        listOf(
+            "org.apache.batik.css.parser.Parser",
+            "org.apache.batik.ext.awt.image.GraphicsUtil",
+            "org.apache.batik.bridge.RhinoInterpreterFactory",
+            "org.apache.batik.ext.awt.image.codec.imageio.ImageIOPNGImageWriter",
+            "org.apache.batik.ext.awt.image.codec.imageio.ImageIOTIFFImageWriter",
+            "org.apache.batik.ext.awt.image.codec.imageio.ImageIOJPEGImageWriter",
+            "org.apache.batik.ext.awt.image.codec.png.PNGRegistryEntry",
+            "org.apache.batik.ext.awt.image.codec.imageio.ImageIOJPEGRegistryEntry",
+            "org.apache.batik.ext.awt.image.codec.imageio.ImageIOPNGRegistryEntry",
+            "org.apache.batik.ext.awt.image.codec.imageio.ImageIOTIFFRegistryEntry",
+            "org.apache.batik.ext.awt.image.codec.png.PNGTranscoderInternalCodecWriteAdapter",
+            "org.apache.batik.transcoder.image.PNGTranscoderImageIOWriteAdapter",
+            "org.apache.batik.ext.awt.image.codec.imageio.TIFFTranscoderImageIOWriteAdapter",
+        ).forEach { className ->
+            hints.reflection().registerType(
+                TypeReference.of(className),
+                MemberCategory.INVOKE_DECLARED_CONSTRUCTORS,
+                MemberCategory.INVOKE_DECLARED_METHODS,
+            )
+        }
+    }
+}
