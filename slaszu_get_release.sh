@@ -1,16 +1,22 @@
 #!/bin/bash
 
-repo="https://github.com/slaszu/stockanalyzer/releases/download/TAG/stockanalyzer"
+if [ -z "$1" ]; then
+    echo "Usage: $0 <tag>"
+    exit 1
+fi
 
-echo "Add tag name as argument"
+TAG="$1"
+URL="https://github.com/slaszu/stockanalyzer/releases/download/${TAG}/stockanalyzer.tar.gz"
+TARGET_DIR="./stockanalyzer-release"
+ARCHIVE="./stockanalyzer.tar.gz"
 
-repo=${repo/TAG/"$1"}
+echo "Downloading $URL"
+curl -fL "$URL" -o "$ARCHIVE" || exit 1
 
-cmd="curl -L $repo -o ./stockanalyzer-github-release"
+rm -rf "$TARGET_DIR"
+mkdir -p "$TARGET_DIR"
+tar -xzf "$ARCHIVE" -C "$TARGET_DIR" || exit 1
+rm -f "$ARCHIVE"
 
-echo "Command: $cmd"
-eval $cmd
-
-chmod="chmod +x ./stockanalyzer-github-release"
-echo "Command: $chmod"
-eval $chmod
+chmod +x "$TARGET_DIR/stockanalyzer"
+echo "Extracted release to $TARGET_DIR"

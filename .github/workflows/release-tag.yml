@@ -23,8 +23,11 @@ jobs:
       - name: Build native image
         run: ./gradlew nativeCompile
 
+      - name: Package native image and shared libraries
+        run: tar -czf build/native/stockanalyzer.tar.gz -C build/native/nativeCompile .
+
       - name: Release
         uses: softprops/action-gh-release@v2
         if: startsWith(github.ref, 'refs/tags/')
         with:
-          files: build/native/nativeCompile/stockanalyzer
+          files: build/native/stockanalyzer.tar.gz

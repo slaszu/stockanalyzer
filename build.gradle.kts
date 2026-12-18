@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "pl.slaszu"
-version = "4.1.4"
+version = "4.1.5"
 tasks.bootJar {
     this.archiveFileName.set("${project.name}.jar")
 }
@@ -71,6 +71,7 @@ graalvmNative {
             verbose.set(true)
 
             buildArgs.add("--enable-native-access=ALL-UNNAMED")
+            buildArgs.add("-Djava.awt.headless=true")
 
 //            buildArgs.add("-H:+InstallExitHandlers")
 //            buildArgs.add("-H:+ReportUnsupportedElementsAtRuntime")

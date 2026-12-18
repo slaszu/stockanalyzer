@@ -40,5 +40,7 @@ out/
 config_credentials/
 .DS_Store
 /stockanalyzer-github-release.jar
+/stockanalyzer-release/
+/stockanalyzer.tar.gz
 /src/main/kotlin/pl/slaszu/tests.kt
 /.agents/

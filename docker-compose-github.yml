@@ -8,16 +8,16 @@ services:
     container_name: stockanalyzer
     environment:
       - TZ=Europe/Warsaw
-      - LD_LIBRARY_PATH=/usr/lib/jvm/java-21-openjdk-amd64/lib:/usr/lib/jvm/java-21-openjdk-amd64/lib/server
+      - LD_LIBRARY_PATH=/app-build/release
     working_dir: /app-build
     env_file:
       - ./config_credentials/docker.env
     volumes:
       - ./config_credentials/:/app-build/config_credentials/
-      - ./stockanalyzer-github-release:/app-build/stockanalyzer
+      - ./stockanalyzer-release/:/app-build/release/
     networks:
       - gpw-network
-    entrypoint: ["/app-build/stockanalyzer", "-Djava.awt.headless=true", "-Djava.library.path=/usr/lib/jvm/java-21-openjdk-amd64/lib:/usr/lib:/lib"]
+    entrypoint: ["/app-build/release/stockanalyzer", "-Djava.awt.headless=true", "-Djava.library.path=/app-build/release"]
 
 networks:
   gpw-network:
