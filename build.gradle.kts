@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "pl.slaszu"
-version = "4.1.5"
+version = "4.2.0"
 tasks.bootJar {
     this.archiveFileName.set("${project.name}.jar")
 }
@@ -30,6 +30,9 @@ repositories {
 dependencies {
     implementation("org.springframework.boot:spring-boot-starter-data-mongodb")
     implementation("org.springframework.boot:spring-boot-starter-restclient")
+    implementation("org.springframework.boot:spring-boot-starter-webmvc")
+    implementation("org.springframework.boot:spring-boot-starter-security")
+    implementation("org.springdoc:springdoc-openapi-starter-webmvc-ui:3.3.0")
     implementation("org.springframework.boot:spring-boot-starter-mustache")
     implementation("com.fasterxml.jackson.module:jackson-module-kotlin")
     implementation("org.jetbrains.kotlinx:kotlinx-datetime:0.6.0")

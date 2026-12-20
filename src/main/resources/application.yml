@@ -22,10 +22,18 @@ blogger-google-api-oauth:
   credentialFileJson: ${DOCKER_CONFIG_CREDENTIALS_DIR}/blogger-credential.json
   blogId: "2989806055464746341"
 
-spring:
-  main:
-    web-application-type: none
+server:
+  port: 8081
 
+springdoc:
+  swagger-ui:
+    use-root-path: true
+
+spring:
+  security:
+    user:
+      name: ${API_AUTH_USER}
+      password: ${API_AUTH_PASSWORD}
   mongodb:
     uri: "mongodb://${MONGO_INITDB_ROOT_USERNAME}:${MONGO_INITDB_ROOT_PASSWORD}@${MONGODB_HOST:localhost}:${MONGODB_PORT:27018}/"
     database: "stockanalyzer"

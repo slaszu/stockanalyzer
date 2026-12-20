@@ -6,6 +6,8 @@ services:
       context: .
       dockerfile: ./.docker/DockerfileGithub
     container_name: stockanalyzer
+    ports:
+      - "8081:8081"
     environment:
       - TZ=Europe/Warsaw
       - LD_LIBRARY_PATH=/app-build/release

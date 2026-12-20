@@ -25,3 +25,9 @@ class SignalsChecker(private val signals: Array<Signal>) {
         return signalsFromEntry.containsAll(SignalEnum.entries)
     }
 }
+
+class SignalCheckerSimple(private val signalsEnumValues: List<String>) {
+    fun hasAll(): Boolean {
+        return signalsEnumValues.containsAll(SignalEnum.entries.map { it.toString() })
+    }
+}

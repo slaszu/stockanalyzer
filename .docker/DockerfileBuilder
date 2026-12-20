@@ -33,6 +33,6 @@ WORKDIR /app
 # (UWAGA: Zmień nazwę 'twoja-aplikacja' na dokładną nazwę pliku generowanego przez Twoje Gradle)
 COPY --from=builder /build/build/native/nativeCompile/stockanalyzer /app/app
 
-EXPOSE 8080
+EXPOSE 8081
 
 ENTRYPOINT ["/app/app"]
