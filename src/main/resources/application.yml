@@ -32,8 +32,8 @@ springdoc:
 spring:
   security:
     user:
-      name: ${API_AUTH_USER}
-      password: ${API_AUTH_PASSWORD}
+      name: ${API_AUTH_USER:test}
+      password: ${API_AUTH_PASSWORD:test}
   mongodb:
     uri: "mongodb://${MONGO_INITDB_ROOT_USERNAME}:${MONGO_INITDB_ROOT_PASSWORD}@${MONGODB_HOST:localhost}:${MONGODB_PORT:27018}/"
     database: "stockanalyzer"
