@@ -3,6 +3,10 @@ stockanalyzer:
   env: test
 
 spring:
+  security:
+    user:
+      name: test
+      password: test
   mongodb:
     uri: "mongodb://localhost:${mongodb.container.port}/"
     database: "stockanalyzer"
