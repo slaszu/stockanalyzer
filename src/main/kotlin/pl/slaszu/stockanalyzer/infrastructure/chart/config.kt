@@ -1,9 +1,6 @@
 package pl.slaszu.stockanalyzer.infrastructure.chart
 
-import org.springframework.aot.hint.MemberCategory
-import org.springframework.aot.hint.RuntimeHints
-import org.springframework.aot.hint.RuntimeHintsRegistrar
-import org.springframework.aot.hint.TypeReference
+import org.springframework.aot.hint.*
 import org.springframework.context.annotation.Configuration
 import org.springframework.context.annotation.ImportRuntimeHints
 
@@ -88,6 +85,23 @@ class BatikRuntimeHints : RuntimeHintsRegistrar {
                 TypeReference.of(className),
                 *MemberCategory.entries.toTypedArray(),
             )
+        }
+        // Register the JNI signatures explicitly as well. SunFontManager uses
+        // GetMethodID with these exact descriptors during class initialization.
+        hints.jni().registerType(TypeReference.of("sun.font.PhysicalStrike")) {
+            it.withMethod(
+                "getGlyphMetrics",
+                listOf(TypeReference.of("int")),
+                ExecutableMode.INVOKE,
+            ).withMethod(
+                "getGlyphPoint",
+                listOf(TypeReference.of("int"), TypeReference.of("int")),
+                ExecutableMode.INVOKE,
+            ).withMethod(
+                "adjustPoint",
+                listOf(TypeReference.of("java.awt.geom.Point2D\$Float")),
+                ExecutableMode.INVOKE,
+            ).withField("pScalerContext")
         }
 
     }
