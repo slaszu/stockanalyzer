@@ -72,6 +72,7 @@ class BatikRuntimeHints : RuntimeHintsRegistrar {
             "sun.font.GlyphList",
             "sun.font.Font2D",
             "sun.font.CharToGlyphMapper",
+            "sun.font.FontStrike",
             "sun.font.PhysicalStrike",
             "sun.font.PhysicalFont",
             "sun.font.FileFont",
@@ -88,12 +89,15 @@ class BatikRuntimeHints : RuntimeHintsRegistrar {
         }
         // Register the JNI signatures explicitly as well. SunFontManager uses
         // GetMethodID with these exact descriptors during class initialization.
-        hints.jni().registerType(TypeReference.of("sun.font.PhysicalStrike")) {
+        hints.jni().registerType(TypeReference.of("sun.font.FontStrike")) {
             it.withMethod(
                 "getGlyphMetrics",
                 listOf(TypeReference.of("int")),
                 ExecutableMode.INVOKE,
-            ).withMethod(
+            )
+        }
+        hints.jni().registerType(TypeReference.of("sun.font.PhysicalStrike")) {
+            it.withMethod(
                 "getGlyphPoint",
                 listOf(TypeReference.of("int"), TypeReference.of("int")),
                 ExecutableMode.INVOKE,
