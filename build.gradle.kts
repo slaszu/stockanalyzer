@@ -94,5 +94,6 @@ graalvmNative {
     toolchainDetection.set(true)
     metadataRepository {
         enabled = true
+        excludedModules = mutableListOf("org.springdoc:springdoc-openapi-starter-webmvc-ui")
     }
 }
