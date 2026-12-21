@@ -65,5 +65,30 @@ class BatikRuntimeHints : RuntimeHintsRegistrar {
             )
         }
 
+        // SunFontManager.initIDs() looks up these classes and their members through JNI.
+        // Register all members for the small set of JDK types involved so JDK patch
+        // differences do not cause another missing GetMethodID/GetFieldID at startup.
+        listOf(
+            "sun.font.TrueTypeFont",
+            "sun.font.Type1Font",
+            "sun.font.StrikeMetrics",
+            "sun.font.GlyphList",
+            "sun.font.Font2D",
+            "sun.font.CharToGlyphMapper",
+            "sun.font.PhysicalStrike",
+            "sun.font.PhysicalFont",
+            "sun.font.FileFont",
+            "sun.font.SunFontManager",
+            "sun.font.FontManagerFactory",
+            "java.awt.geom.Point2D\$Float",
+            "java.awt.geom.Rectangle2D\$Float",
+            "java.awt.geom.GeneralPath",
+        ).forEach { className ->
+            hints.jni().registerType(
+                TypeReference.of(className),
+                *MemberCategory.entries.toTypedArray(),
+            )
+        }
+
     }
 }
