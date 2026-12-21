@@ -64,5 +64,20 @@ class BatikRuntimeHints : RuntimeHintsRegistrar {
                 MemberCategory.INVOKE_DECLARED_METHODS,
             )
         }
+
+        // AWT / Java2D font classes accessed via JNI during SunFontManager initialization
+        listOf(
+            "sun.font.TrueTypeFont",
+            "sun.font.PhysicalFont",
+            "sun.font.FileFont",
+            "sun.font.Font2D",
+            "sun.font.SunFontManager",
+            "sun.font.FontManagerFactory",
+        ).forEach { className ->
+            hints.reflection().registerType(
+                TypeReference.of(className),
+                *MemberCategory.entries.toTypedArray(),
+            )
+        }
     }
 }
