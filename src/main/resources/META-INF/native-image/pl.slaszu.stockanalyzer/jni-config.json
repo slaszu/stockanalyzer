@@ -17,7 +17,7 @@
     "methods": [
       {
         "name": "readFile",
-        "parameterTypes": ["java.awt.geom.Point2D$Float"]
+        "parameterTypes": ["java.nio.ByteBuffer"]
       }
     ],
     "fields": [{ "name": "pScalerContext" }]
