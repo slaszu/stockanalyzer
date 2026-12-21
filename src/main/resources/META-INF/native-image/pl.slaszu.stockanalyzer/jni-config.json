@@ -1,0 +1,8 @@
+[
+  { "name": "sun.font.TrueTypeFont" },
+  { "name": "sun.font.PhysicalFont" },
+  { "name": "sun.font.FileFont" },
+  { "name": "sun.font.Font2D" },
+  { "name": "sun.font.SunFontManager" },
+  { "name": "sun.font.FontManagerFactory" }
+]
