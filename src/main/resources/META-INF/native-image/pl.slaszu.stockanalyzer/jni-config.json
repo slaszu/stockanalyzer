@@ -1,5 +1,40 @@
 [
-  { "name": "sun.font.TrueTypeFont" },
+  {
+    "name": "sun.font.TrueTypeFont",
+    "methods": [
+      {
+        "name": "readBlock",
+        "parameterTypes": ["java.nio.ByteBuffer", "int", "int"]
+      },
+      {
+        "name": "readBytes",
+        "parameterTypes": ["int", "int"]
+      }
+    ]
+  },
+  {
+    "name": "sun.font.Type1Font",
+    "methods": [
+      {
+        "name": "readFile",
+        "parameterTypes": ["java.awt.geom.Point2D$Float"]
+      }
+    ],
+    "fields": [{ "name": "pScalerContext" }]
+  },
+  {
+    "name": "sun.font.GlyphList",
+    "fields": [
+      { "name": "x" },
+      { "name": "y" },
+      { "name": "len" },
+      { "name": "images" },
+      { "name": "usePositions" },
+      { "name": "positions" },
+      { "name": "lcdRGBOrder" },
+      { "name": "lcdSubPixPos" }
+    ]
+  },
   { "name": "sun.font.PhysicalFont" },
   { "name": "sun.font.FileFont" },
   { "name": "sun.font.Font2D" },
