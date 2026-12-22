@@ -24,7 +24,11 @@ jobs:
         run: ./gradlew nativeCompile
 
       - name: Package native image and shared libraries
-        run: tar -czf build/native/stockanalyzer.tar.gz -C build/native/nativeCompile .
+        run: |
+          mkdir -p build/native/nativeCompile/lib
+          cp "$JAVA_HOME/lib/fontconfig.bfc" build/native/nativeCompile/lib/
+          cp "$JAVA_HOME/lib/fontconfig.properties.src" build/native/nativeCompile/lib/
+          tar -czf build/native/stockanalyzer.tar.gz -C build/native/nativeCompile .
 
       - name: Release
         uses: softprops/action-gh-release@v2

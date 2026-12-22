@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "pl.slaszu"
-version = "4.2.8"
+version = "4.2.9"
 tasks.bootJar {
     this.archiveFileName.set("${project.name}.jar")
 }
