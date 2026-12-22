@@ -5,7 +5,7 @@ import org.springframework.context.annotation.Configuration
 import org.springframework.context.annotation.ImportRuntimeHints
 
 @Configuration
-@ImportRuntimeHints(BatikRuntimeHints::class)
+@ImportRuntimeHints(BatikRuntimeHints::class, LinuxFontRuntimeHints::class)
 class ChartConfiguration
 
 class BatikRuntimeHints : RuntimeHintsRegistrar {
@@ -62,9 +62,21 @@ class BatikRuntimeHints : RuntimeHintsRegistrar {
             )
         }
 
-        // SunFontManager.initIDs() looks up these classes and their members through JNI.
-        // Register all members for the small set of JDK types involved so JDK patch
-        // differences do not cause another missing GetMethodID/GetFieldID at startup.
+    }
+}
+
+/** JNI metadata required by the JDK 25 Linux font manager used by Batik's SVG renderer. */
+class LinuxFontRuntimeHints : RuntimeHintsRegistrar {
+    override fun registerHints(hints: RuntimeHints, classLoader: ClassLoader?) {
+        val jniMembers = arrayOf(
+            MemberCategory.ACCESS_DECLARED_FIELDS,
+            MemberCategory.INVOKE_DECLARED_CONSTRUCTORS,
+            MemberCategory.INVOKE_DECLARED_METHODS,
+        )
+
+        // SunFontManager.initIDs() and its font scaler dependencies perform JNI lookups
+        // for these types. Register each superclass too, since GetMethodID can resolve
+        // inherited methods such as FontStrike.getGlyphMetrics(int).
         listOf(
             "sun.font.TrueTypeFont",
             "sun.font.Type1Font",
@@ -82,13 +94,10 @@ class BatikRuntimeHints : RuntimeHintsRegistrar {
             "java.awt.geom.Rectangle2D\$Float",
             "java.awt.geom.GeneralPath",
         ).forEach { className ->
-            hints.jni().registerType(
-                TypeReference.of(className),
-                *MemberCategory.entries.toTypedArray(),
-            )
+            hints.jni().registerType(TypeReference.of(className), *jniMembers)
         }
-        // Register the JNI signatures explicitly as well. SunFontManager uses
-        // GetMethodID with these exact descriptors during class initialization.
+
+        // Keep the JNI signatures explicit for members looked up by initIDs().
         hints.jni().registerType(TypeReference.of("sun.font.FontStrike")) {
             it.withMethod(
                 "getGlyphMetrics",
