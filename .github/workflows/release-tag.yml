@@ -24,7 +24,18 @@ jobs:
         run: ./gradlew nativeCompile
 
       - name: Package native image and shared libraries
-        run: tar -czf build/native/stockanalyzer.tar.gz -C build/native/nativeCompile .
+        run: |
+          runtime_dir=build/native/nativeCompile
+          mkdir -p "$runtime_dir/lib"
+          if [[ -f "$JAVA_HOME/lib/fontconfig.bfc" ]]; then
+            cp "$JAVA_HOME/lib/fontconfig.bfc" "$runtime_dir/lib/fontconfig.bfc"
+          elif [[ -f "$JAVA_HOME/lib/fontconfig.properties.src" ]]; then
+            cp "$JAVA_HOME/lib/fontconfig.properties.src" "$runtime_dir/lib/fontconfig.properties"
+          else
+            echo "No JDK font configuration found under $JAVA_HOME/lib" >&2
+            exit 1
+          fi
+          tar -czf build/native/stockanalyzer.tar.gz -C "$runtime_dir" .
 
       - name: Release
         uses: softprops/action-gh-release@v2
