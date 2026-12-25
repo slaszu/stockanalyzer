@@ -5,67 +5,18 @@ import org.springframework.context.annotation.Configuration
 import org.springframework.context.annotation.ImportRuntimeHints
 
 @Configuration
-@ImportRuntimeHints(BatikRuntimeHints::class, LinuxFontRuntimeHints::class)
+@ImportRuntimeHints(LetsPlotRuntimeHints::class, LinuxFontRuntimeHints::class)
 class ChartConfiguration
 
-class BatikRuntimeHints : RuntimeHintsRegistrar {
+class LetsPlotRuntimeHints : RuntimeHintsRegistrar {
     override fun registerHints(hints: RuntimeHints, classLoader: ClassLoader?) {
-        // Batik resources (XMLResourceDescriptor.properties, UserAgentStyleSheet.css, DTDs, etc.)
-        hints.resources().registerPattern("org/apache/batik/.*")
-        hints.resources().registerPattern("META-INF/services/org.apache.batik.*")
-        hints.resources().registerPattern("META-INF/imports/script.txt")
+        // lets-plot-kotlin-jvm reads version metadata from this resource.
+        // Kandy 0.8.x / lets-plot-image-export 4.7.3 renders via AWT/plot-raster (no Batik).
         hints.resources().registerPattern("letsPlotKotlinAPI/.*")
-
-        // Batik i18n ResourceBundles
-        listOf(
-            "org.apache.batik.anim.resources.Messages",
-            "org.apache.batik.ext.awt.image.spi.resources.Messages",
-            "org.apache.batik.ext.swing.resources.Messages",
-            "org.apache.batik.bridge.resources.Messages",
-            "org.apache.batik.css.engine.resources.Messages",
-            "org.apache.batik.css.engine.value.resources.Messages",
-            "org.apache.batik.css.parser.resources.Messages",
-            "org.apache.batik.dom.resources.Messages",
-            "org.apache.batik.parser.resources.Messages",
-            "org.apache.batik.parser.style.resources.Messages",
-            "org.apache.batik.script.rhino.resources.messages",
-            "org.apache.batik.dom.svg.resources.Messages",
-            "org.apache.batik.svggen.font.resources.Messages",
-            "org.apache.batik.transcoder.image.resources.Messages",
-            "org.apache.batik.util.io.resources.Messages",
-            "org.apache.batik.util.resources.Messages",
-            "org.apache.batik.xml.scanner.resources.Messages",
-        ).forEach { bundle ->
-            hints.resources().registerResourceBundle(bundle)
-        }
-
-        // Batik classes instantiated dynamically via Class.forName / META-INF/services
-        listOf(
-            "org.apache.batik.css.parser.Parser",
-            "org.apache.batik.ext.awt.image.GraphicsUtil",
-            "org.apache.batik.bridge.RhinoInterpreterFactory",
-            "org.apache.batik.ext.awt.image.codec.imageio.ImageIOPNGImageWriter",
-            "org.apache.batik.ext.awt.image.codec.imageio.ImageIOTIFFImageWriter",
-            "org.apache.batik.ext.awt.image.codec.imageio.ImageIOJPEGImageWriter",
-            "org.apache.batik.ext.awt.image.codec.png.PNGRegistryEntry",
-            "org.apache.batik.ext.awt.image.codec.imageio.ImageIOJPEGRegistryEntry",
-            "org.apache.batik.ext.awt.image.codec.imageio.ImageIOPNGRegistryEntry",
-            "org.apache.batik.ext.awt.image.codec.imageio.ImageIOTIFFRegistryEntry",
-            "org.apache.batik.ext.awt.image.codec.png.PNGTranscoderInternalCodecWriteAdapter",
-            "org.apache.batik.transcoder.image.PNGTranscoderImageIOWriteAdapter",
-            "org.apache.batik.ext.awt.image.codec.imageio.TIFFTranscoderImageIOWriteAdapter",
-        ).forEach { className ->
-            hints.reflection().registerType(
-                TypeReference.of(className),
-                MemberCategory.INVOKE_DECLARED_CONSTRUCTORS,
-                MemberCategory.INVOKE_DECLARED_METHODS,
-            )
-        }
-
     }
 }
 
-/** JNI metadata required by the JDK 25 Linux font manager used by Batik's SVG renderer. */
+/** JNI metadata required by JDK 25 AWT / Linux font manager used by lets-plot's PNG renderer. */
 class LinuxFontRuntimeHints : RuntimeHintsRegistrar {
     override fun registerHints(hints: RuntimeHints, classLoader: ClassLoader?) {
         val jniMembers = arrayOf(
@@ -73,6 +24,49 @@ class LinuxFontRuntimeHints : RuntimeHintsRegistrar {
             MemberCategory.INVOKE_DECLARED_CONSTRUCTORS,
             MemberCategory.INVOKE_DECLARED_METHODS,
         )
+
+        // libawt JNI_OnLoad and AWT image initIDs() perform JNI lookups for these types.
+        listOf(
+            "java.awt.GraphicsEnvironment",
+            "java.awt.image.BufferedImage",
+            "java.awt.image.ColorModel",
+            "java.awt.image.ComponentColorModel",
+            "java.awt.image.DirectColorModel",
+            "java.awt.image.IndexColorModel",
+            "java.awt.image.PackedColorModel",
+            "java.awt.image.Raster",
+            "java.awt.image.SampleModel",
+            "java.awt.image.SinglePixelPackedSampleModel",
+            "sun.awt.image.BufImgSurfaceData\$ICMColorData",
+            "sun.awt.image.ByteComponentRaster",
+            "sun.awt.image.BytePackedRaster",
+            "sun.awt.image.IntegerComponentRaster",
+            "sun.awt.image.ShortComponentRaster",
+            "sun.java2d.Disposer",
+            "sun.java2d.InvalidPipeException",
+            "sun.java2d.NullSurfaceData",
+            "sun.java2d.loops.Blit",
+            "sun.java2d.loops.BlitBg",
+            "sun.java2d.loops.DrawGlyphList",
+            "sun.java2d.loops.DrawGlyphListAA",
+            "sun.java2d.loops.DrawGlyphListLCD",
+            "sun.java2d.loops.DrawLine",
+            "sun.java2d.loops.DrawParallelogram",
+            "sun.java2d.loops.DrawPath",
+            "sun.java2d.loops.DrawPolygons",
+            "sun.java2d.loops.DrawRect",
+            "sun.java2d.loops.FillParallelogram",
+            "sun.java2d.loops.FillPath",
+            "sun.java2d.loops.FillRect",
+            "sun.java2d.loops.FillSpans",
+            "sun.java2d.loops.GraphicsPrimitiveMgr",
+            "sun.java2d.loops.MaskBlit",
+            "sun.java2d.loops.MaskFill",
+            "sun.java2d.loops.ScaledBlit",
+            "sun.java2d.loops.TransformHelper",
+        ).forEach { className ->
+            hints.jni().registerType(TypeReference.of(className), *jniMembers)
+        }
 
         // SunFontManager.initIDs(), FontConfigManager.getFontConfig(), and the font scaler
         // dependencies perform JNI lookups for these types. Register each superclass too,
@@ -82,6 +76,8 @@ class LinuxFontRuntimeHints : RuntimeHintsRegistrar {
             "sun.font.Type1Font",
             "sun.font.StrikeMetrics",
             "sun.font.GlyphList",
+            "sun.font.GlyphLayout\$GVData",
+            "sun.font.FontUtilities",
             "sun.font.Font2D",
             "sun.font.CharToGlyphMapper",
             "sun.font.FontStrike",
