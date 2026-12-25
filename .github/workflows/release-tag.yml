@@ -9,13 +9,6 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v6
-      - name: Install JDK font configuration source
-        uses: actions/setup-java@v4
-        with:
-          distribution: 'corretto'
-          java-version: '25'
-      - name: Save font configuration source path
-        run: echo "FONT_JDK_HOME=$JAVA_HOME" >> "$GITHUB_ENV"
       - uses: graalvm/setup-graalvm@v1
         with:
           version: '25.4'         # or '25.0' for LTS; See 'Options' for more details
@@ -33,20 +26,7 @@ jobs:
       - name: Package native image and shared libraries
         run: |
           runtime_dir=build/native/nativeCompile
-          mkdir -p "$runtime_dir/lib"
-          if [[ -f "$JAVA_HOME/lib/fontconfig.bfc" ]]; then
-            cp "$JAVA_HOME/lib/fontconfig.bfc" "$runtime_dir/lib/fontconfig.bfc"
-            echo "Packaged JDK binary font configuration"
-          elif [[ -f "$JAVA_HOME/lib/fontconfig.properties.src" ]]; then
-            cp "$JAVA_HOME/lib/fontconfig.properties.src" "$runtime_dir/lib/fontconfig.properties"
-            echo "Packaged GraalVM JDK properties font configuration"
-          elif [[ -f "$FONT_JDK_HOME/lib/fontconfig.properties.src" ]]; then
-            cp "$FONT_JDK_HOME/lib/fontconfig.properties.src" "$runtime_dir/lib/fontconfig.properties"
-            echo "Packaged Corretto JDK properties font configuration"
-          else
-            echo "No font configuration found in the GraalVM or Corretto JDK" >&2
-            exit 1
-          fi
+          test -x "$runtime_dir/stockanalyzer"
           tar -czf build/native/stockanalyzer.tar.gz -C "$runtime_dir" .
 
       - name: Release
