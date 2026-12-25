@@ -8,7 +8,7 @@ plugins {
 }
 
 group = "pl.slaszu"
-version = "4.3.2"
+version = "4.3.3"
 tasks.bootJar {
     this.archiveFileName.set("${project.name}.jar")
 }
@@ -43,8 +43,8 @@ dependencies {
     implementation("com.google.protobuf:protobuf-java:3.24.0")
 
     implementation("org.jetbrains.bio:viktor:1.2.0")
-    implementation("org.jetbrains.kotlinx:kandy-lets-plot:0.7.0")
-    implementation("org.jetbrains.kotlinx:kotlin-statistics-jvm:0.3.0")
+    implementation("org.jetbrains.kotlinx:kandy-lets-plot:0.8.3")
+    implementation("org.jetbrains.kotlinx:kotlin-statistics-jvm:0.8.3")
 
     implementation("com.google.apis:google-api-services-blogger:v3-rev20221220-2.0.0")
     implementation("com.google.api-client:google-api-client:2.0.0")

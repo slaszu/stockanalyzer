@@ -74,9 +74,9 @@ class LinuxFontRuntimeHints : RuntimeHintsRegistrar {
             MemberCategory.INVOKE_DECLARED_METHODS,
         )
 
-        // SunFontManager.initIDs() and its font scaler dependencies perform JNI lookups
-        // for these types. Register each superclass too, since GetMethodID can resolve
-        // inherited methods such as FontStrike.getGlyphMetrics(int).
+        // SunFontManager.initIDs(), FontConfigManager.getFontConfig(), and the font scaler
+        // dependencies perform JNI lookups for these types. Register each superclass too,
+        // since GetMethodID can resolve inherited methods such as FontStrike.getGlyphMetrics(int).
         listOf(
             "sun.font.TrueTypeFont",
             "sun.font.Type1Font",
@@ -90,6 +90,10 @@ class LinuxFontRuntimeHints : RuntimeHintsRegistrar {
             "sun.font.FileFont",
             "sun.font.SunFontManager",
             "sun.font.FontManagerFactory",
+            "sun.font.FontConfigManager",
+            "sun.font.FontConfigManager\$FcCompFont",
+            "sun.font.FontConfigManager\$FontConfigFont",
+            "sun.font.FontConfigManager\$FontConfigInfo",
             "java.awt.geom.Point2D\$Float",
             "java.awt.geom.Rectangle2D\$Float",
             "java.awt.geom.GeneralPath",
