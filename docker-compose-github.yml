@@ -19,7 +19,7 @@ services:
       - ./stockanalyzer-release/:/app-build/release/
     networks:
       - gpw-network
-    entrypoint: ["/app-build/release/stockanalyzer", "-Djava.home=/app-build/release", "-Djava.awt.headless=true", "-Djava.library.path=/app-build/release"]
+    entrypoint: ["/app-build/release/stockanalyzer", "-Djava.home=/app-build/release", "-Djava.awt.headless=true", "-Djava.library.path=/app-build/release", "-Dsun.awt.fontconfig=/etc/java-fontconfig.properties"]
 
 networks:
   gpw-network:
