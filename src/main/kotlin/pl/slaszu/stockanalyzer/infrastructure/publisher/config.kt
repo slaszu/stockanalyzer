@@ -2,10 +2,7 @@ package pl.slaszu.stockanalyzer.infrastructure.publisher
 
 import io.github.oshai.kotlinlogging.KotlinLogging
 import io.github.redouane59.twitter.TwitterClient
-import io.github.redouane59.twitter.dto.tweet.TweetV2
-import io.github.redouane59.twitter.dto.tweet.UploadMediaProcessingError
-import io.github.redouane59.twitter.dto.tweet.UploadMediaProcessingInfo
-import io.github.redouane59.twitter.dto.tweet.UploadMediaResponse
+import io.github.redouane59.twitter.dto.tweet.*
 import io.github.redouane59.twitter.signature.TwitterCredentials
 import org.springframework.aot.hint.MemberCategory
 import org.springframework.aot.hint.RuntimeHints
@@ -70,8 +67,20 @@ class TwitterRuntimeHints : RuntimeHintsRegistrar {
             UploadMediaResponse::class.java,
             UploadMediaProcessingInfo::class.java,
             UploadMediaProcessingError::class.java,
+            // postTweet() request body. These types also use Lombok builders.
+            TweetParameters::class.java,
+            TweetParameters.TweetParametersBuilder::class.java,
+            TweetParameters.Media::class.java,
+            TweetParameters.Media.MediaBuilder::class.java,
+            TweetParameters.Poll::class.java,
+            TweetParameters.Poll.PollBuilder::class.java,
+            TweetParameters.Reply::class.java,
+            TweetParameters.Reply.ReplyBuilder::class.java,
+            Geo::class.java,
+            ReplySettings::class.java,
             // postTweet() deserializes its response into TweetV2.
             TweetV2::class.java,
+            TweetV2.TweetV2Builder::class.java,
             TweetV2.TweetData::class.java,
             TweetV2.Includes::class.java,
             TweetV2.ReferencedTweetDTO::class.java,
