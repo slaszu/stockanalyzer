@@ -123,6 +123,8 @@ class BloggerRuntimeHints : RuntimeHintsRegistrar {
             Post.Images::class.java,
             Post.Location::class.java,
             Post.Replies::class.java,
+            // Google API Client's GenericData accesses fields and invokes setters on HttpHeaders reflectively.
+            HttpHeaders::class.java,
             // Google API Client reads @Key fields (e.g. blogId) reflectively via ClassInfo when expanding URI templates.
             BloggerRequest::class.java,
             Blogger.Posts.Insert::class.java,
@@ -141,12 +143,6 @@ class BloggerRuntimeHints : RuntimeHintsRegistrar {
                 MemberCategory.INVOKE_PUBLIC_METHODS,
             )
         }
-
-        // Google API Client's GenericData copies HttpHeaders through reflective field access.
-        hints.reflection().registerType(
-            HttpHeaders::class.java,
-            MemberCategory.ACCESS_DECLARED_FIELDS,
-        )
 
         listOf(
             StoredCredential::class.java,
