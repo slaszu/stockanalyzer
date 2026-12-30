@@ -11,6 +11,7 @@ import com.google.api.client.googleapis.auth.oauth2.GoogleClientSecrets
 import com.google.api.client.googleapis.auth.oauth2.GoogleTokenResponse
 import com.google.api.client.googleapis.json.GoogleJsonError
 import com.google.api.client.googleapis.json.GoogleJsonResponseException
+import com.google.api.client.http.HttpHeaders
 import com.google.api.client.http.javanet.NetHttpTransport
 import com.google.api.client.json.gson.GsonFactory
 import com.google.api.client.util.store.FileDataStoreFactory
@@ -131,10 +132,17 @@ class BloggerRuntimeHints : RuntimeHintsRegistrar {
                 clazz,
                 MemberCategory.INVOKE_DECLARED_CONSTRUCTORS,
                 MemberCategory.DECLARED_FIELDS,
+                MemberCategory.ACCESS_DECLARED_FIELDS,
                 MemberCategory.INVOKE_DECLARED_METHODS,
                 MemberCategory.INVOKE_PUBLIC_METHODS,
             )
         }
+
+        // Google API Client's GenericData copies HttpHeaders through reflective field access.
+        hints.reflection().registerType(
+            HttpHeaders::class.java,
+            MemberCategory.ACCESS_DECLARED_FIELDS,
+        )
 
         listOf(
             StoredCredential::class.java,
