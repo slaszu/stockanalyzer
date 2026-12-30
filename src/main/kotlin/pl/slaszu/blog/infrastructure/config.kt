@@ -16,6 +16,7 @@ import com.google.api.client.http.javanet.NetHttpTransport
 import com.google.api.client.json.gson.GsonFactory
 import com.google.api.client.util.store.FileDataStoreFactory
 import com.google.api.services.blogger.Blogger
+import com.google.api.services.blogger.BloggerRequest
 import com.google.api.services.blogger.BloggerScopes
 import com.google.api.services.blogger.model.Post
 import org.springframework.aot.hint.MemberCategory
@@ -122,6 +123,9 @@ class BloggerRuntimeHints : RuntimeHintsRegistrar {
             Post.Images::class.java,
             Post.Location::class.java,
             Post.Replies::class.java,
+            // Google API Client reads @Key fields (e.g. blogId) reflectively via ClassInfo when expanding URI templates.
+            BloggerRequest::class.java,
+            Blogger.Posts.Insert::class.java,
             // Mustache resolves these Kotlin properties reflectively in the native image.
             PostContent::class.java,
             PostSignal::class.java,
