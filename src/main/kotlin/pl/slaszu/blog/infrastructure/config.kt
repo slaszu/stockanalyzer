@@ -119,6 +119,7 @@ class BloggerRuntimeHints : RuntimeHintsRegistrar {
             StoredCredential::class.java,
             Post::class.java,
             Post.Author::class.java,
+            Post.Author.Image::class.java,
             Post.Blog::class.java,
             Post.Images::class.java,
             Post.Location::class.java,
