@@ -26,6 +26,7 @@ import org.springframework.context.annotation.Configuration
 import org.springframework.context.annotation.ImportRuntimeHints
 import org.springframework.context.annotation.Primary
 import pl.slaszu.blog.domain.BlogClient
+import pl.slaszu.blog.domain.PostSignal
 import pl.slaszu.shared_kernel.domain.StockAnalyzerParams
 import java.io.File
 
@@ -120,6 +121,9 @@ class BloggerRuntimeHints : RuntimeHintsRegistrar {
             Post.Images::class.java,
             Post.Location::class.java,
             Post.Replies::class.java,
+            // Mustache resolves these Kotlin properties reflectively in the native image.
+            PostContent::class.java,
+            PostSignal::class.java,
         )
 
         reflectionClasses.forEach { clazz ->
@@ -128,6 +132,7 @@ class BloggerRuntimeHints : RuntimeHintsRegistrar {
                 MemberCategory.INVOKE_DECLARED_CONSTRUCTORS,
                 MemberCategory.DECLARED_FIELDS,
                 MemberCategory.INVOKE_DECLARED_METHODS,
+                MemberCategory.INVOKE_PUBLIC_METHODS,
             )
         }
 
